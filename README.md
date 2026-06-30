@@ -1,21 +1,23 @@
 # AI Dev Environment Manager
 
-**aidev** — 统一管理所有 AI 编码助手和开发工具链的命令行平台。
+**aidev** — unified CLI to manage all your AI coding assistants and dev toolchain.
+
+[English](README.md) | [中文](README.zh-CN.md)
 
 ```bash
-aidev doctor          # 一键检查所有 AI 工具的健康状态
-aidev repair --all    # 自动修复配置问题（修前自动备份）
-aidev backup create   # 快照整个环境状态
-aidev provider list   # 查看已安装的 AI 供应商
+aidev doctor          # Health-check all AI tools in one command
+aidev repair --all    # Auto-fix issues (auto-backup before repair)
+aidev backup create   # Snapshot your entire environment
+aidev provider list   # See all installed AI providers
 ```
 
-## 为什么需要它？
+## Why?
 
-你同时使用 Claude Code、DeepSeek、GLM、MCP Server、Hooks、Apple Watch Bridge、Xcode、HarmonyOS……每个工具都有自己的配置格式、认证方式、更新节奏。你成了人肉集成层——靠 shell 脚本、dotfiles 和祈祷维持一切运转。
+You use Claude Code, DeepSeek, GLM, MCP servers, hooks, Apple Watch bridge, Xcode, HarmonyOS... each with its own config, auth, and update mechanism. You've become the integration layer — shell scripts, dotfiles, and prayer.
 
-**aidev** 就是所有这些工具的统一控制面板。
+**aidev** is the single control plane for all of them.
 
-## 快速开始
+## Quick Start
 
 ```bash
 pip install aidev
@@ -23,43 +25,43 @@ aidev init
 aidev doctor
 ```
 
-## 架构
+## Architecture
 
-7 层架构：CLI → Command → Service → Provider → Platform → Infrastructure，以 EventBus 为神经系统。
+7-layer architecture: CLI → Command → Service → Provider → Platform → Infrastructure, with EventBus as the nervous system.
 
-- **插件优先**：每个 AI 供应商、平台桥接、检查器都是插件，通过 Python 入口点发现
-- **安全第一**：所有变更操作前自动创建回滚点，所有破坏性命令支持 `--dry-run`
-- **零改动扩展**：添加 OpenAI、Gemini 等供应商不需要修改核心代码
+- **Plugin-first**: Every AI provider, platform bridge, and checker is a plugin via Python entry points
+- **Safe by default**: Auto-rollback before every mutation, `--dry-run` on all destructive commands
+- **Zero-core-change extensibility**: Add OpenAI, Gemini, or any provider without touching core code
 
-详见 [docs/architecture.md](docs/architecture.md)。
+See [docs/architecture.md](docs/architecture.md) for the full design.
 
-## 命令列表
+## Commands
 
-| 命令 | 说明 |
+| Command | Description |
 |---|---|
-| `init` | 初始化 AI 开发环境 |
-| `doctor` | 检查所有组件的健康状态 |
-| `repair` | 自动修复损坏的配置 |
-| `status` | 显示当前环境状态 |
-| `backup` | 备份和恢复环境状态 |
-| `rollback` | 回滚到之前的状态 |
-| `update` | 更新组件（自身、供应商、插件） |
-| `provider` | 管理 AI 供应商 |
-| `mcp` | 管理 MCP 服务器 |
-| `plugin` | 管理插件 |
-| `hook` | 管理钩子 |
-| `config` | 管理 aidev 配置 |
-| `watch` | 管理手表桥接 |
-| `agent` | 管理代理 |
-| `skill` | 管理技能 |
-| `sync` | 跨设备同步 |
+| `init` | Bootstrap a new AI dev environment |
+| `doctor` | Run health checks across all components |
+| `repair` | Auto-repair broken configurations |
+| `status` | Show current environment state |
+| `backup` | Backup and restore environment state |
+| `rollback` | Rollback to previous state |
+| `update` | Update components (self, providers, plugins) |
+| `provider` | Manage AI providers |
+| `mcp` | Manage MCP servers |
+| `plugin` | Manage plugins |
+| `hook` | Manage hooks |
+| `config` | Manage aidev configuration |
+| `watch` | Manage watch bridges |
+| `agent` | Manage agents |
+| `skill` | Manage skills |
+| `sync` | Cross-device sync |
 
-## 环境要求
+## Requirements
 
 - Python 3.11+
-- macOS 或 Linux
+- macOS or Linux
 
-## 开发
+## Development
 
 ```bash
 git clone git@github.com:rcyn111/ai-dev-manager.git
@@ -68,6 +70,6 @@ pip install -e ".[dev]"
 pytest
 ```
 
-## 许可证
+## License
 
 MIT
