@@ -1,0 +1,1 @@
+"""HarmonyOS platform constants."""
